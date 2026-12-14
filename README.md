@@ -1,5 +1,7 @@
 # PyPI Witness
 
+[Open the live PyPI verifier](https://pypi-witness.vercel.app) · Browser demo with JSON export. No wallet required.
+
 A reusable PyPI metadata adapter for GenLayer Intelligent Contracts by [sinascorpion](https://github.com/sinascorpion).
 
 A release bounty may require an agreed wheel to appear under a specific project and version. Given a precommitted SHA-256, validators can compare the claim with the exact file listed by PyPI. The contract stores a caller-scoped receipt for later review.
@@ -60,3 +62,4 @@ The browser sends only the project name and version to PyPI. It compares the dig
 | Request an absent file on an otherwise populated release | MISSING |
 
 The offline suite now includes 14 tests. For the optional live browser smoke test, install Python Playwright and Google Chrome, then run `python check_site.py`. It checks both digest outcomes and invalid input at 390px and 1280px. Pass a deployed URL as the first argument to check a hosted copy.
+
