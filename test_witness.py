@@ -50,13 +50,13 @@ class TestWitness(unittest.TestCase):
 
     def test_adapter(self):
         response = SimpleNamespace(status=200, body=json.dumps(self.data).encode())
-        gl = SimpleNamespace(Contract=object, UserError=ValueError,
+        gl = SimpleNamespace(contract=SimpleNamespace(Contract=object), vm=SimpleNamespace(UserError=ValueError),
             message=SimpleNamespace(sender_address="alice"),
             public=SimpleNamespace(write=lambda f:f, view=lambda f:f),
-            nondet=SimpleNamespace(web=SimpleNamespace(request=lambda url,method:response)),
+            nondet=SimpleNamespace(web=SimpleNamespace(get=lambda url:response)),
             eq_principle=SimpleNamespace(strict_eq=lambda f:f()))
         scope = dict(gl=gl, TreeMap=dict, Address=str)
-        exec(Path("contract.py").read_text().replace("from genlayer import *", ""), scope)
+        exec(Path("contract.py").read_text().split("from genlayer.storage import TreeMap", 1)[1], scope)
         contract = scope["PyPIWitness"]()
         contract.records = {}
         args = ("demo", NAME, VERSION, FILE, SHA)
@@ -98,5 +98,5 @@ class TestWitness(unittest.TestCase):
         self.assertRaises(ValueError, check_claim, FILE, "ABC")
 
     def test_bundle_is_current(self):
-        body = Path("contract.py").read_text().split("from genlayer import *\n", 1)[1]
+        body = Path("contract.py").read_text().split("from genlayer.storage import TreeMap\n", 1)[1]
         self.assertEqual(body, Path("witness.py").read_text() + "\n" + Path("adapter.py").read_text())

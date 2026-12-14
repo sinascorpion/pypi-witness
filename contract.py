@@ -1,5 +1,8 @@
-# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-from genlayer import *
+# v0.4.0
+# { "Depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0" }
+import genlayer as gl
+from genlayer.types import Address
+from genlayer.storage import TreeMap
 import json
 import re
 
@@ -50,7 +53,7 @@ def receipt(body, name, version, filename, expected):
     return json.dumps(result, sort_keys=True, separators=(",", ":"))
 
 
-class PyPIWitness(gl.Contract):
+class PyPIWitness(gl.contract.Contract):
     records: TreeMap[str, str]
 
     def __init__(self):
@@ -59,24 +62,24 @@ class PyPIWitness(gl.Contract):
     @gl.public.write
     def verify(self, record_id: str, name: str, version: str, filename: str, expected: str) -> str:
         if not re.fullmatch("[A-Za-z0-9_-]{1,64}", record_id):
-            raise gl.UserError("Invalid record ID")
+            raise gl.vm.UserError("Invalid record ID")
         key = str(gl.message.sender_address) + "/" + record_id
         if key in self.records:
-            raise gl.UserError("Record already exists")
+            raise gl.vm.UserError("Record already exists")
         try:
             url = release_url(name, version)
             check_claim(filename, expected)
         except ValueError as exc:
-            raise gl.UserError(str(exc))
+            raise gl.vm.UserError(str(exc))
 
         def observe():
-            response = gl.nondet.web.request(url, method="GET")
+            response = gl.nondet.web.get(url)
             if response.status != 200 or response.body is None:
-                raise gl.UserError("Release unavailable")
+                raise gl.vm.UserError("Release unavailable")
             try:
                 return receipt(response.body.decode("utf-8"), name, version, filename, expected)
             except (TypeError, KeyError, ValueError):
-                raise gl.UserError("Invalid PyPI evidence")
+                raise gl.vm.UserError("Invalid PyPI evidence")
 
         evidence = gl.eq_principle.strict_eq(observe)
         self.records[key] = evidence

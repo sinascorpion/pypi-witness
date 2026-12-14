@@ -8,6 +8,11 @@ a{color:inherit;text-underline-offset:4px}h1{font-size:clamp(35px,5vw,62px);lett
 main{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}form,article{padding:clamp(18px,3vw,32px);border-radius:20px;min-width:0}form{background:white;border:1px solid #dce1db}article{background:#123639;color:#effbf4;position:relative;overflow:hidden}article:before{content:'';position:absolute;right:-50px;top:-50px;width:210px;height:210px;background:repeating-radial-gradient(circle,transparent 0 8px,#92dfb82b 9px 10px);pointer-events:none}
 label{display:block;font-size:14px;font-weight:600;flex:1;min-width:100px;margin-bottom:15px}input,textarea{width:100%;padding:11px;background:#fafbf8;border:1px solid #cdd7cf;border-radius:8px;display:block;margin-top:5px;font:14px/1.5 monospace;color:inherit}textarea{resize:vertical;overflow-wrap:anywhere}button{cursor:pointer;font:600 14px system-ui;border:none;border-radius:8px;color:#135449;background:#e6f4ec;padding:9px 13px}button:hover{filter:brightness(.93)}button[type=submit]{width:100%;background:#087363;color:white;padding:15px;margin-top:18px;font-size:16px}
 small,dt{font:12px monospace;text-transform:uppercase;letter-spacing:1.3px;color:#addecb}h2{font-size:34px;margin:26px 0 8px;letter-spacing:-1px;color:#c4f593}article p{color:#d5e6e2}dd{font:14px/1.6 monospace;overflow-wrap:anywhere;margin:7px 0 20px}footer{margin-top:24px;font-size:14px}#download{background:#c4f593}button:disabled{opacity:.55;cursor:default}@media(max-width:760px){main{grid-template-columns:1fr}}
+.proof{margin-top:20px;padding:24px;border:1px solid #cdd7cf;border-radius:20px;background:#e6f4ec}
+.proof h2{color:#123639;font-size:23px;margin:0 0 6px}
+.proof a{font:600 14px monospace;color:#09584e}
+.proof p{margin-bottom:14px}
+.proof code{display:block;overflow-wrap:anywhere;margin-bottom:16px}
 </style>
 <header><strong>PyPI Witness</strong><a href="https://github.com/sinascorpion/pypi-witness">GitHub ↗</a></header>
 <h1>Verify a Python release.</h1>
@@ -21,5 +26,8 @@ small,dt{font:12px monospace;text-transform:uppercase;letter-spacing:1.3px;color
 <article aria-live="polite"><small>Browser receipt</small><h2 id="status">Ready</h2><p id="detail">Check the example wheel or enter your own release.</p>
 <dl><dt>Observed SHA-256</dt><dd id="digest">—</dd><dt>Source</dt><dd><a id="source">—</a></dd></dl>
 <button id="download" disabled>Save JSON ↓</button></article></main>
+<section class="proof"><div class="row"><h2>Clarke testnet receipts</h2><a href="clarke.json">View records ↗</a></div>
+<p>These five Explorer links document a deployment and four contract calls. The browser check above runs independently.</p>
+<code>0xDC1AFd568B3978e797d583fB106213BCBE6282B3</code><div class="row"><a href="https://scan.testnet-chain.genlayer.com/tx/0x2e967164d7c81f29a0c42f22025b707c488cca64b470ce70c713049f547388c8">Deploy ↗</a> <a href="https://scan.testnet-chain.genlayer.com/tx/0x526782b05f7605638f2b9b1aa0ff2e605880296ab237000b78dba94f93fcb177">MATCH ↗</a> <a href="https://scan.testnet-chain.genlayer.com/tx/0xf9460e085e1133233a35ba61e76cc43c50162c85e09ac232e36dcf2bf18e9a51">MISMATCH ↗</a> <a href="https://scan.testnet-chain.genlayer.com/tx/0x16ea83f2315c75b9ad9764c023baf186d2724b514ae1b8a4ca1af1bedb216e08">MISSING ↗</a> <a href="https://scan.testnet-chain.genlayer.com/tx/0xd76f1d2d3b7ac743e4c6fa13b9eb54b39e3eb89d141cfda06aa2f0fa7f4a07bb">YANKED ↗</a></div></section>
 <footer><span>Registry metadata only. File contents and code safety are not assessed.</span><a href="https://github.com/sinascorpion/pypi-witness/blob/main/contract.py">GenLayer contract ↗</a></footer>
 <script src="app.js"></script></html>
