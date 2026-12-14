@@ -70,3 +70,33 @@ class TestWitness(unittest.TestCase):
         self.assertRaises(ValueError, contract.verify, *args)
         gl.message.sender_address = "bob"
         self.assertEqual(contract.verify(*args), evidence)
+
+    def test_irrelevant_fields_and_order(self):
+        def observe():
+            return receipt(json.dumps(self.data), NAME, VERSION, FILE, SHA)
+        baseline = observe()
+        self.data["info"]["description"] = "changed"
+        self.data["urls"].insert(0, {"filename": "other.whl"})
+        self.assertEqual(observe(), baseline)
+        self.data["urls"].reverse()
+        self.assertEqual(observe(), baseline)
+
+    def test_wrong_project(self):
+        self.data["info"]["name"] = "other"
+        self.assertRaises(ValueError, self.result)
+
+    def test_empty_inventory(self):
+        self.data["urls"] = []
+        self.assertRaises(ValueError, self.result)
+
+    def test_bad_digest(self):
+        self.file["digests"]["sha256"] = "abc"
+        self.assertRaises(ValueError, self.result)
+
+    def test_invalid_claim(self):
+        self.assertRaises(ValueError, check_claim, "../release.whl", SHA)
+        self.assertRaises(ValueError, check_claim, FILE, "ABC")
+
+    def test_bundle_is_current(self):
+        body = Path("contract.py").read_text().split("from genlayer import *\n", 1)[1]
+        self.assertEqual(body, Path("witness.py").read_text() + "\n" + Path("adapter.py").read_text())

@@ -42,3 +42,21 @@ Validators compare canonical JSON via strict_eq. File ordering, descriptions and
 This checks registry metadata only. It neither downloads distributions nor proves authorship, code safety or continued availability. Versions must match the registry spelling exactly and use the supported public-version subset. Supported filenames end in .whl, .tar.gz or .zip. The parser rejects responses over two million characters after decoding.
 
 Validation covers local logic, a simulated contract adapter and the live PyPI HTTP endpoint. GenVM execution and network consensus remain unverified.
+
+## Interactive demo
+
+Open [site/index.html](site/index.html) locally after cloning this repository. No build, wallet or API key is required. Press **Check against PyPI** to verify the example. **Try wrong hash** restores the sample and checks a deliberately incorrect digest. Save JSON downloads the current browser observation. Editing a field invalidates that observation.
+
+The browser sends only the project name and version to PyPI. It compares the digest locally. A downloaded JSON file is not proof of consensus. For the contract path, use the verify and read calls above.
+
+### Review checklist
+
+| Scenario | Expected behaviour |
+| --- | --- |
+| Reverse file order or edit the release description | Identical canonical receipt |
+| Repeat an ID from the same caller | Rejected without overwriting the first record |
+| Reuse an ID from a second address | Separate record |
+| Return an empty inventory or duplicate target filename | Abort without a verdict |
+| Request an absent file on an otherwise populated release | MISSING |
+
+The offline suite now includes 14 tests. For the optional live browser smoke test, install Python Playwright and Google Chrome, then run `python check_site.py`. It checks both digest outcomes and invalid input at 390px and 1280px. Pass a deployed URL as the first argument to check a hosted copy.

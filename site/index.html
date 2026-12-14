@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyPI Witness · Release verifier</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5% 40px;color:#152e32;background:#f5f6ef;font:16px/1.5 system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #ccd5cc}strong{font-size:21px;letter-spacing:-.7px}strong:before{content:'◈';color:#087564;font-size:30px;vertical-align:middle;margin-right:9px}
+a{color:inherit;text-underline-offset:4px}h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.055em;line-height:1.04;margin:40px 0 12px}p{margin:0 0 24px;color:#476165;max-width:62ch}
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}form,article{padding:clamp(18px,3vw,32px);border-radius:20px;min-width:0}form{background:white;border:1px solid #dce1db}article{background:#123639;color:#effbf4;position:relative;overflow:hidden}article:before{content:'';position:absolute;right:-50px;top:-50px;width:210px;height:210px;background:repeating-radial-gradient(circle,transparent 0 8px,#92dfb82b 9px 10px);pointer-events:none}
+label{display:block;font-size:14px;font-weight:600;flex:1;min-width:100px;margin-bottom:15px}input,textarea{width:100%;padding:11px;background:#fafbf8;border:1px solid #cdd7cf;border-radius:8px;display:block;margin-top:5px;font:14px/1.5 monospace;color:inherit}textarea{resize:vertical;overflow-wrap:anywhere}button{cursor:pointer;font:600 14px system-ui;border:none;border-radius:8px;color:#135449;background:#e6f4ec;padding:9px 13px}button:hover{filter:brightness(.93)}button[type=submit]{width:100%;background:#087363;color:white;padding:15px;margin-top:18px;font-size:16px}
+small,dt{font:12px monospace;text-transform:uppercase;letter-spacing:1.3px;color:#addecb}h2{font-size:34px;margin:26px 0 8px;letter-spacing:-1px;color:#c4f593}article p{color:#d5e6e2}dd{font:14px/1.6 monospace;overflow-wrap:anywhere;margin:7px 0 20px}footer{margin-top:24px;font-size:14px}#download{background:#c4f593}button:disabled{opacity:.55;cursor:default}@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<header><strong>PyPI Witness</strong><a href="https://github.com/sinascorpion/pypi-witness">GitHub ↗</a></header>
+<h1>Verify a Python release.</h1>
+<p>Compare a file’s expected SHA-256 with live PyPI metadata. This browser demo runs locally without a wallet or a GenLayer transaction.</p>
+<main><form id="claim">
+<div class="row"><label>Project<input id="pkg" value="requests" required maxlength="100"></label><label>Version<input id="ver" value="2.32.5" required maxlength="80"></label></div>
+<label>Distribution filename<input id="file" value="requests-2.32.5-py3-none-any.whl" required></label>
+<label>Expected SHA-256<textarea id="sha" required rows="3" maxlength="64">2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6</textarea></label>
+<div class="row"><button type="reset">Restore example</button><button type="button" id="negative">Try wrong hash</button></div>
+<button type="submit">Check against PyPI →</button></form>
+<article aria-live="polite"><small>Browser receipt</small><h2 id="status">Ready</h2><p id="detail">Check the example wheel or enter your own release.</p>
+<dl><dt>Observed SHA-256</dt><dd id="digest">—</dd><dt>Source</dt><dd><a id="source">—</a></dd></dl>
+<button id="download" disabled>Save JSON ↓</button></article></main>
+<footer><span>Registry metadata only. File contents and code safety are not assessed.</span><a href="https://github.com/sinascorpion/pypi-witness/blob/main/contract.py">GenLayer contract ↗</a></footer>
+<script src="app.js"></script></html>
